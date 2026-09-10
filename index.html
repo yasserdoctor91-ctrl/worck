@@ -47,7 +47,30 @@
       }
     </script>
 
+    <script>
+      window.__APP_LOADED__ = false;
+    </script>
     <script type="module" src="/src/main.tsx"></script>
+    <script type="module">
+      // Fallback loader for GitHub Pages or static web servers where Vite dev server is not active
+      setTimeout(function() {
+        if (!window.__APP_LOADED__) {
+          var rootEl = document.getElementById('root');
+          if (rootEl && rootEl.children.length === 0) {
+            console.log('Loading compiled production assets for static hosting...');
+            var styleLink = document.createElement('link');
+            styleLink.rel = 'stylesheet';
+            styleLink.href = './assets/style.css';
+            document.head.appendChild(styleLink);
+
+            var appScript = document.createElement('script');
+            appScript.type = 'module';
+            appScript.src = './assets/app.js';
+            document.body.appendChild(appScript);
+          }
+        }
+      }, 100);
+    </script>
   </body>
 </html>
 

@@ -1,6 +1,6 @@
 {
-  "name": "DOCTOR WORKSPACE - مساحة عمل الدكتور",
-  "description": "منصة داخلية متكاملة لشركة الدكتور تجمع المحادثات الفورية وإدارة المهام واعتمادها والحضور والانصراف والإجازات والاجتماعات.",
-  "requestFramePermissions": ["camera", "microphone"],
+  "name": "Trendy Shop | متجر تريندي",
+  "description": "الصفحة الرسمية لمتجر تريندي (Trendy Shop) - جميع قنوات التواصل الرسمية والموقع ورمز QR تفاعلي بتصميم فاخر.",
+  "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

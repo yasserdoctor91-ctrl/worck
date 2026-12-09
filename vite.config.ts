@@ -1,11 +1,10 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: './',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
@@ -13,28 +12,17 @@ export default defineConfig(() => {
       },
     },
     build: {
-      outDir: 'dist',
       rollupOptions: {
-        output: {
-          entryFileNames: 'assets/app.js',
-          chunkFileNames: 'assets/[name].js',
-          assetFileNames: (assetInfo) => {
-            if (assetInfo.names && assetInfo.names.some(n => n.endsWith('.css'))) {
-              return 'assets/style.css';
-            }
-            if (assetInfo.name && assetInfo.name.endsWith('.css')) {
-              return 'assets/style.css';
-            }
-            return 'assets/[name].[ext]';
-          },
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          edit: path.resolve(__dirname, 'edit.html'),
+          notFound: path.resolve(__dirname, '404.html'),
         },
       },
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
